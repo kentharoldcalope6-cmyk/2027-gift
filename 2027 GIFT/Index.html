@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for Mae</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --cream: #f5f0e8;
+    --paper: #fffdf8;
+    --gold: #b49a69;
+    --dark: #343a32;
+    --sage: #89927c;
+    --rose: #a85e65;
+    --muted: #81796e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 45px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter 1s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2, .elegant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+button {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: white;
+    border: 1px solid var(--dark);
+    padding: 13px 34px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .35s ease;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 17px;
+}
+
+.small-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 18px auto;
+}
+
+/* INTRO */
+
+#intro {
+    background:
+        radial-gradient(ellipse at center, #fffdf8 0%, #eee7da 100%);
+}
+
+.bouquet {
+    width: min(80vw, 370px);
+    max-height: 440px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 20px #655a4420);
+    animation: bouquetMove 5s ease-in-out infinite;
+}
+
+@keyframes bouquetMove {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 500;
+    color: #49493e;
+    margin-top: 20px;
+}
+
+.intro-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+/* GALLERY */
+
+#gallery {
+    background: #eee9df;
+}
+
+.gallery-title {
+    font-size: clamp(35px, 7vw, 48px);
+    font-weight: 500;
+    color: #46483e;
+}
+
+.gallery-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: min(100%, 560px);
+}
+
+.photo {
+    background: var(--paper);
+    padding: 9px 9px 15px;
+    box-shadow: 0 8px 22px #453e3010;
+    opacity: 0;
+    animation: photoEnter .9s ease forwards;
+}
+
+.photo:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.photo:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.photo:nth-child(4) {
+    animation-delay: .6s;
+}
+
+@keyframes photoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.photo span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #666052;
+    padding-top: 10px;
+}
+
+.gallery-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    margin-top: 32px;
+    color: #656354;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 230px;
+    height: 145px;
+    position: relative;
+    margin: 35px auto 10px;
+    cursor: pointer;
+    filter: drop-shadow(0 9px 12px #554b3a20);
+    animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.env-body {
+    position: absolute;
+    inset: 0;
+    background: #f8f0df;
+    border: 1px solid #d8c7a5;
+    overflow: hidden;
+}
+
+.env-body:before,
+.env-body:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    z-index: 2;
+}
+
+.env-body:before {
+    left: 0;
+    border-width: 72px 115px 0 0;
+    border-color: #e9dcc3 transparent transparent transparent;
+}
+
+.env-body:after {
+    right: 0;
+    border-width: 72px 0 0 115px;
+    border-color: #e2d3b9 transparent transparent transparent;
+}
+
+.env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 90px solid #d9c9aa;
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+}
+
+.env-seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff8e8;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+}
+
+.env-label {
+    color: #77705f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+}
+
+/* CELEBRATION */
+
+#celebration {
+    background:
+        radial-gradient(ellipse at center, #f8f4eb 0%, #e7dfd0 100%);
+    min-height: 100vh;
+}
+
+.celebration-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    transition: filter .8s ease, opacity .8s ease;
+}
+
+.celebration-content.blurred {
+    filter: blur(9px);
+    opacity: .55;
+    transform: scale(.98);
+}
+
+#happyText {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(37px, 9vw, 68px);
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #9d8050;
+    text-shadow: 0 2px 10px #b49a6920;
+    min-height: 80px;
+    animation: gentleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes gentleGlow {
+    from { text-shadow: 0 0 4px #b49a6920; }
+    to { text-shadow: 0 0 22px #b49a6966; }
+}
+
+.celebration-subtitle {
+    color: #81796d;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 10px 0 15px;
+}
+
+/* ROSE */
+
+.rose-area {
+    width: 240px;
+    height: 280px;
+    position: relative;
+    margin: 10px auto;
+    perspective: 800px;
+}
+
+.rose {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: roseSway 5s ease-in-out infinite;
+}
+
+@keyframes roseSway {
+    0%,100% { transform: rotateY(-7deg) rotateZ(-2deg); }
+    50% { transform: rotateY(7deg) rotateZ(2deg); }
+}
+
+.rose-head {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    top: 12px;
+    left: 62px;
+    transform-style: preserve-3d;
+}
+
+.petal {
+    position: absolute;
+    width: 58px;
+    height: 75px;
+    left: 28px;
+    top: 20px;
+    border-radius: 55% 55% 45% 45%;
+    background: linear-gradient(145deg,#f0b0aa,#bb6267 65%,#85434b);
+    transform-origin: bottom center;
+    box-shadow: inset -5px -7px 10px #743b4033;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-19px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-19px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-19px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-19px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-19px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-19px); }
+
+.petal.center {
+    width: 37px;
+    height: 48px;
+    left: 39px;
+    top: 35px;
+    background: linear-gradient(145deg,#e9a5a0,#a84f59);
+    transform: rotate(20deg);
+    z-index: 3;
+}
+
+.stem {
+    position: absolute;
+    top: 110px;
+    left: 116px;
+    width: 9px;
+    height: 145px;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#344e38,#788b62,#344e38);
+    transform: rotate(4deg);
+}
+
+.leaf {
+    position: absolute;
+    width: 65px;
+    height: 32px;
+    background: linear-gradient(135deg,#a7b394,#586f50 70%);
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.one {
+    top: 155px;
+    left: 54px;
+    transform: rotate(18deg);
+}
+
+.leaf.two {
+    top: 190px;
+    left: 119px;
+    transform: rotate(190deg);
+}
+
+.leaf.three {
+    top: 220px;
+    left: 53px;
+    transform: rotate(15deg) scale(.8);
+}
+
+.rose-caption {
+    font-family: 'Cormorant Garamond', serif;
+    color: #786a58;
+    font-size: 20px;
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+    position: fixed;
+    z-index: 5;
+    pointer-events: none;
+    font-size: 21px;
+    animation: butterflyFly linear infinite;
+    filter: saturate(.7);
+}
+
+@keyframes butterflyFly {
+    0% { transform: translate(-10vw,100vh) rotate(0deg); }
+    25% { transform: translate(25vw,70vh) rotate(15deg); }
+    50% { transform: translate(55vw,45vh) rotate(-12deg); }
+    75% { transform: translate(80vw,20vh) rotate(15deg); }
+    100% { transform: translate(110vw,-10vh) rotate(-10deg); }
+}
+
+/* PARTICLES */
+
+#particleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* FINAL MESSAGE */
+
+.message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(48,42,34,.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.message-overlay.show {
+    display: flex;
+    animation: overlayIn 1s ease;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.message-card {
+    width: min(100%, 480px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 28px;
+    background: #fffdf8;
+    border: 1px solid #d6c6a5;
+    box-shadow: 0 25px 70px #241c1730;
+    animation: cardAppear 1.1s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #92744d;
+    margin-bottom: 24px;
+}
+
+.message-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #514c43;
+    text-align: center;
+}
+
+.message-card p strong {
+    color: #a05f62;
+}
+
+.sender {
+    border-top: 1px solid #dfd5c3;
+    margin-top: 25px;
+    padding-top: 17px;
+    text-align: right;
+    color: #8b795d;
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: .4px;
+}
+
+.footer {
+    color: #948b7d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 28px;
+}
+
+@media(max-width:420px) {
+    .photos {
+        gap: 10px;
+    }
+
+    .photo {
+        padding: 6px 6px 12px;
+    }
+
+    .photo span {
+        font-size: 14px;
+    }
+
+    .rose-area {
+        transform: scale(.9);
+    }
+
+    .message-card {
+        padding: 28px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<section class="page active" id="intro">
+
+    <div class="eyebrow">A SPECIAL LITTLE SURPRISE</div>
+
+    <img src="./boquet.png" class="bouquet" alt="A bouquet for Mae">
+    >
+
+    <h1 class="intro-title">
+        A Little Gift for You, Mae
+    </h1>
+
+    <div class="small-line"></div>
+
+    <p class="intro-subtitle">
+        A little something, made just for you.
+    </p>
+
+    <button onclick="showPage('gallery')">
+        Open It
+    </button>
+
+</section>
+
+
+<!-- SECOND PAGE -->
+
+<section class="page" id="gallery">
+
+    <div class="eyebrow">A COLLECTION OF MOMENTS</div>
+
+    <h1 class="gallery-title">For Mae</h1>
+
+    <div class="small-line"></div>
+
+    <p class="gallery-description">
+        A few photographs worth keeping.
+    </p>
+
+    <div class="photos">
+
+        <div class="photo">
+            <img src="mae1.jpg" alt="Mae photo 1">
+            <span>A lovely moment</span>
+        </div>
+
+        <div class="photo">
+            <img src="mae2.jpg" alt="Mae photo 2">
+            <span>Simply beautiful</span>
+        </div>
+
+        <div class="photo">
+            <img src="mae3.jpg" alt="Mae photo 3">
+            <span>A little memory</span>
+        </div>
+
+        <div class="photo">
+            <img src="mae4.jpg" alt="Mae photo 4">
+            <span>Just being you</span>
+        </div>
+
+    </div>
+
+    <p class="gallery-note">
+        There's something else waiting for you...
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">M</div>
+
+    </div>
+
+    <div class="env-label">
+        A little letter for you
+    </div>
+
+    <button onclick="openEnvelope()">
+        Open Envelope
+    </button>
+
+</section>
+
+
+<!-- THIRD PAGE -->
+
+<section class="page" id="celebration">
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="celebration-content">
+
+        <div class="eyebrow">A NEW BEGINNING</div>
+
+        <h1 id="happyText">
+            HAPPY NEW YEAR!
+        </h1>
+
+        <div class="small-line"></div>
+
+        <p class="celebration-subtitle">
+            Wishing you a year of peace and beautiful moments.
+        </p>
+
+        <div class="rose-area">
+
+            <div class="rose">
+
+                <div class="rose-head">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal center"></div>
+                </div>
+
+                <div class="stem"></div>
+
+                <div class="leaf one"></div>
+                <div class="leaf two"></div>
+                <div class="leaf three"></div>
+
+            </div>
+
+        </div>
+
+        <p class="rose-caption">
+            One rose, with a little wish.
+        </p>
+
+        <button id="roseButton" onclick="revealMessage()">
+            Open It
+        </button>
+
+        <div class="footer">
+            MADE WITH CARE
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL MESSAGE OVERLAY -->
+
+<div class="message-overlay" id="messageOverlay">
+
+    <div class="message-card">
+
+        <div class="eyebrow">
+            A PERSONAL NOTE
+        </div>
+
+        <h2>♡ A Little Message for You ♡</h2>
+
+        <p>
+            Hi, Mae, I'm glad that path crossed.
+            Even though we haven't known each other
+            for long, I'm happy that I got the chance
+            meet someone like you.
+
+            <br><br>
+
+            I hope this little gift reminds you that
+            you deserve peace, and all the good things
+            life has to offer.
+
+            <br><br>
+
+            Keep being yourself, and never forget to smile.
+
+            <br><br>
+
+            <strong>Happy New Year, Mae!</strong>
+        </p>
+
+        <div class="sender">
+            - Kent Harold Calope<br>
+            From College of Information and Communication Technology
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* OPEN ENVELOPE */
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        showPage("celebration");
+
+        startParticles();
+
+        createButterflies();
+
+    }, 900);
+
+}
+
+
+/* BUTTERFLIES */
+
+function createButterflies() {
+
+    const symbols = ["🦋","🦋","✧","🦋"];
+
+    for (let i = 0; i < 14; i++) {
+
+        const butterfly = document.createElement("div");
+
+        butterfly.className = "butterfly";
+
+        butterfly.textContent =
+            symbols[i % symbols.length];
+
+        butterfly.style.animationDuration =
+            (12 + Math.random() * 12) + "s";
+
+        butterfly.style.animationDelay =
+            (-Math.random() * 15) + "s";
+
+        butterfly.style.left =
+            Math.random() * 100 + "vw";
+
+        document.body.appendChild(butterfly);
+
+    }
+
+}
+
+
+/* HAPPY NEW YEAR PARTICLE FORMATION */
+
+let animationFrame;
+
+function startParticles() {
+
+    const canvas =
+        document.getElementById("particleCanvas");
+
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const offscreen = document.createElement("canvas");
+
+    const offctx = offscreen.getContext("2d");
+
+    offscreen.width = canvas.width;
+    offscreen.height = canvas.height;
+
+    offctx.fillStyle = "white";
+    offctx.textAlign = "center";
+    offctx.textBaseline = "middle";
+
+    const fontSize = Math.min(canvas.width / 9, 65);
+
+    offctx.font = "bold " + fontSize + "px Georgia";
+
+    offctx.fillText(
+        "HAPPY NEW",
+        canvas.width / 2,
+        canvas.height * .22
+    );
+
+    offctx.fillText(
+        "YEAR!",
+        canvas.width / 2,
+        canvas.height * .22 + fontSize * 1.2
+    );
+
+    const pixels = offctx.getImageData(
+        0, 0, canvas.width, canvas.height
+    ).data;
+
+    const particles = [];
+
+    for (let y = 0; y < canvas.height; y += 5) {
+
+        for (let x = 0; x < canvas.width; x += 5) {
+
+            const index = (y * canvas.width + x) * 4;
+
+            if (pixels[index + 3] > 120) {
+
+                particles.push({
+
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+
+                    tx: x,
+                    ty: y,
+
+                    size: Math.random() * 1.7 + 1,
+
+                    speed: Math.random() * .035 + .025,
+
+                    phase: Math.random() * Math.PI * 2
+
+                });
+
+            }
+
+        }
+
+    }
+
+    cancelAnimationFrame(animationFrame);
+
+    function animate() {
+
+        ctx.clearRect(
+            0, 0, canvas.width, canvas.height
+        );
+
+        particles.forEach(p => {
+
+            p.x += (p.tx - p.x) * p.speed;
+            p.y += (p.ty - p.y) * p.speed;
+
+            p.phase += .04;
+
+            const opacity =
+                .6 + Math.sin(p.phase) * .3;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                "rgba(169,145,103," + opacity + ")";
+
+            ctx.shadowBlur = 8;
+
+            ctx.shadowColor = "#c8ae7d";
+
+            ctx.fill();
+
+        });
+
+        ctx.shadowBlur = 0;
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+    animate();
+
+}
+
+
+/* OPEN FINAL MESSAGE */
+
+function revealMessage() {
+
+    const content =
+        document.querySelector(".celebration-content");
+
+    const overlay =
+        document.getElementById("messageOverlay");
+
+    const button =
+        document.getElementById("roseButton");
+
+    content.classList.add("blurred");
+
+    overlay.classList.add("show");
+
+    button.style.display = "none";
+
+    createExtraParticles();
+
+}
+
+
+/* FLOATING GOLD PARTICLES */
+
+function createExtraParticles() {
+
+    for (let i = 0; i < 30; i++) {
+
+        const sparkle = document.createElement("div");
+
+        sparkle.textContent = "✧";
+
+        sparkle.style.position = "fixed";
+
+        sparkle.style.left =
+            Math.random() * 100 + "vw";
+
+        sparkle.style.top =
+            Math.random() * 100 + "vh";
+
+        sparkle.style.color = "#b49a69";
+
+        sparkle.style.fontSize =
+            (10 + Math.random() * 15) + "px";
+
+        sparkle.style.pointerEvents = "none";
+
+        sparkle.style.zIndex = "110";
+
+        sparkle.style.animation =
+            "sparkleFloat 4s ease-in-out infinite";
+
+        document.body.appendChild(sparkle);
+
+    }
+
+}
+
+const sparkleStyle = document.createElement("style");
+
+sparkleStyle.textContent = `
+@keyframes sparkleFloat {
+    0% {
+        opacity:0;
+        transform:translateY(15px) scale(.6);
+    }
+    50% {
+        opacity:.8;
+        transform:translateY(-20px) scale(1.1);
+    }
+    100% {
+        opacity:0;
+        transform:translateY(-45px) scale(.5);
+    }
+}`;
+
+document.head.appendChild(sparkleStyle);
+
+
+/* RESPONSIVE PARTICLES */
+
+window.addEventListener("resize", () => {
+
+    const celebration =
+        document.getElementById("celebration");
+
+    if (celebration.classList.contains("active")) {
+        startParticles();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
